@@ -12,3 +12,11 @@ pre-commit:
       glob: "*.cs"
       run: dotnet csharpier format {staged_files}
       stage_fixed: true
+
+# Conventional Commits: https://www.conventionalcommits.org
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: |
+        head -n1 {1} | grep -qE '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9-]+\))?!?: .+'
+      fail_text: "Use Conventional Commits, e.g. 'feat(web): add language switch'."

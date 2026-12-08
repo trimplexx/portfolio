@@ -17,7 +17,6 @@ Thumbs.db
 
 # === Node / pnpm / Astro ===
 node_modules/
-.pnpm-store/
 dist/
 .astro/
 .vite/
@@ -28,7 +27,6 @@ coverage/
 # === Frontend tests ===
 playwright-report/
 test-results/
-blob-report/
 .lighthouseci/
 
 # === .NET ===
@@ -39,9 +37,6 @@ TestResults/
 *.user
 *.suo
 .vs/
-*.db
-*.db-shm
-*.db-wal
 
 # === Claude Code: personal settings (shared .claude/ stays in the repo) ===
 .claude/settings.local.json
