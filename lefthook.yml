@@ -1,0 +1,14 @@
+# Git hooks: https://lefthook.dev
+# Formats only staged files and re-stages the fixes.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{js,ts,jsx,tsx,mjs,cjs,json,jsonc,css,astro}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+    - name: csharpier
+      glob: "*.cs"
+      run: dotnet csharpier format {staged_files}
+      stage_fixed: true

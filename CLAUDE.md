@@ -1,0 +1,69 @@
+# Portfolio: lkrawczyk.pl
+
+Personal portfolio site. The site is a project in itself: an interactive guitar-string intro,
+content that AI agents can read (`llms.txt`, Markdown versions of pages, JSON Resume), and
+later an optional .NET MCP server.
+
+## Current state
+
+Repository tooling only; application code comes next. Document and scaffold only what exists
+or what the current task asks for.
+
+## Workflow
+
+- The maintainer decides. For anything non-trivial (new dependency, folder structure, public
+  names, design, architecture), present options with trade-offs and a recommendation, then
+  wait for a choice.
+- **The maintainer makes every git write** (commit, push, branch, tag, PR) after review;
+  `.claude/hooks/guard-git.sh` enforces this. Finish work by leaving the changes in the working
+  tree and proposing a Conventional Commits message.
+- Everything written to the repo (code, comments, docs, commit messages) is in English.
+- Confirm versions and APIs in official docs before using them: the `astro-docs` MCP server
+  for Astro, Microsoft Learn for .NET, each library's own docs otherwise. Pin exact versions.
+- Dependencies must be free for commercial use under an open-source license; check the license
+  before adding one.
+- Features run without paid API tokens. Environments: `local` and `prod`.
+
+## Commands
+
+```bash
+mise install            # toolchain: Node, pnpm, .NET (versions in mise.toml)
+pnpm install            # dependencies and Lefthook git hooks ("prepare")
+dotnet tool restore     # CSharpier
+pnpm check              # Biome: format + lint + organize imports, with fixes
+pnpm lint               # Biome lint only
+pnpm format             # Biome + CSharpier formatting
+```
+
+## Conventions
+
+- Tool versions live in three places that must agree: `mise.toml`, `global.json` (.NET SDK)
+  and `packageManager` in `package.json` (pnpm).
+- Formatting belongs to tools: Biome for JS/TS/JSON/CSS/Astro, CSharpier for C#. A hook
+  formats every file you edit and reports lint errors that remain.
+- A rule that a linter, analyzer or hook can check is configured there rather than written
+  down here.
+- C#: style and naming come from `.editorconfig`; `Directory.Build.props` turns warnings into
+  errors. NuGet versions live in `Directory.Packages.props` (Central Package Management).
+- Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:` ...).
+- Detailed rules for front end, .NET and tests load from `.claude/rules/` when you touch
+  matching files.
+
+## Site content
+
+All content comes from the maintainer; ask when something is missing. Modest tone, each fact
+stated once, at most two sentences per element.
+
+## Decided stack
+
+pnpm workspace (`apps/*`, `packages/*`). Front end: Astro 7 (static), TypeScript strict,
+React 19 islands with React Compiler, Tailwind CSS 4, content collections (Zod + MDX), i18n
+PL/EN. Back end (v0.2): .NET 11 service with an MCP server. Production: Docker Compose on a
+VPS behind Cloudflare.
+
+Still open, so ask before assuming: GSAP vs Motion, TypeScript 7 vs 6.
+
+## Definition of done
+
+Lint passes, tests required by `.claude/rules/testing.md` exist and pass, and the summary says
+what changed and why, ending with a proposed commit message.

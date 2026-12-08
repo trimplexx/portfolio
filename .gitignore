@@ -1,0 +1,51 @@
+# === OS & editors ===
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.DotSettings.user
+
+# === Secrets & environment ===
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# === Node / pnpm / Astro ===
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.vite/
+coverage/
+*.tsbuildinfo
+*.log
+
+# === Frontend tests ===
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# === .NET ===
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+# === Claude Code: personal settings (shared .claude/ stays in the repo) ===
+.claude/settings.local.json
+CLAUDE.local.md
+
+# === mise: local overrides ===
+mise.local.toml

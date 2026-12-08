@@ -1,0 +1,6 @@
+# Tool versions for the whole repo: identical locally and in CI.
+# Setup: `mise trust && mise install`
+[tools]
+node = "26.14.0"     # LTS "Lithium"
+pnpm = "12.26.0"     # must match "packageManager" in package.json
+dotnet = "11.0.100"  # must match global.json
