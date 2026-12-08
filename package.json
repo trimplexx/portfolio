@@ -7,6 +7,8 @@
   },
   "scripts": {
     "prepare": "lefthook install",
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
     "format": "biome format --write && dotnet csharpier format .",
     "lint": "biome lint",
     "check": "biome check --write"

@@ -6,8 +6,9 @@ later an optional .NET MCP server.
 
 ## Current state
 
-Repository tooling only; application code comes next. Document and scaffold only what exists
-or what the current task asks for.
+`apps/web` is a minimal Astro site (PL at `/`, EN at `/en/`) with Tailwind. React, content
+collections and the sections come next. Document and scaffold only what exists or what the
+current task asks for.
 
 ## Workflow
 
@@ -30,6 +31,8 @@ or what the current task asks for.
 mise install            # toolchain: Node, pnpm, .NET (versions in mise.toml)
 pnpm install            # dependencies and Lefthook git hooks ("prepare")
 dotnet tool restore     # CSharpier
+pnpm dev                # Astro dev server (apps/web)
+pnpm build              # astro check (types) + static build
 pnpm check              # Biome: format + lint + organize imports, with fixes
 pnpm lint               # Biome lint only
 pnpm format             # Biome + CSharpier formatting
@@ -45,7 +48,8 @@ pnpm format             # Biome + CSharpier formatting
   down here.
 - C#: style and naming come from `.editorconfig`; `Directory.Build.props` turns warnings into
   errors. NuGet versions live in `Directory.Packages.props` (Central Package Management).
-- Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:` ...).
+- Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:` ...); a Lefthook
+  `commit-msg` hook checks the first line.
 - Detailed rules for front end, .NET and tests load from `.claude/rules/` when you touch
   matching files.
 
@@ -61,7 +65,8 @@ React 19 islands with React Compiler, Tailwind CSS 4, content collections (Zod +
 PL/EN. Back end (v0.2): .NET 11 service with an MCP server. Production: Docker Compose on a
 VPS behind Cloudflare.
 
-Still open, so ask before assuming: GSAP vs Motion, TypeScript 7 vs 6.
+TypeScript is 6.x, because `@astrojs/check` supports TypeScript up to 6. Still open, so ask
+before assuming: GSAP vs Motion.
 
 ## Definition of done
 
