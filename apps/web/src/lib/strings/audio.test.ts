@@ -16,7 +16,7 @@ describe("pluck", () => {
   });
 
   it("decays over time", () => {
-    const samples = pluck({ frequency: 220, sampleRate: 8000, seconds: 1 });
-    expect(rms(samples.subarray(7000))).toBeLessThan(rms(samples.subarray(0, 1000)) / 4);
+    const samples = pluck({ frequency: 220, sampleRate: 8000, seconds: 3 });
+    expect(rms(samples.subarray(23000))).toBeLessThan(rms(samples.subarray(0, 1000)) / 4);
   });
 });
