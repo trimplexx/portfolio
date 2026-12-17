@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  systems: { chords: string[]; staff: string }[];
+}
+
+const { label, systems } = Astro.props;
+const barWidth = 13;
+---
+
+<figure
+  role="img"
+  aria-label={label}
+  class="group w-fit max-w-full overflow-x-auto rounded-xl border border-line bg-paper-raised px-4 py-4 font-mono text-xs leading-relaxed sm:px-6 sm:py-5 sm:text-sm"
+>
+  {
+    systems.map(({ chords, staff }) => (
+      <pre class="not-last:mb-4"><span aria-hidden="true" class="font-bold text-accent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-active:opacity-100 motion-reduce:transition-none">{`  ${chords.map((chord) => chord.padEnd(barWidth)).join("")}`}</span>{`\n${staff}`}</pre>
+    ))
+  }
+</figure>

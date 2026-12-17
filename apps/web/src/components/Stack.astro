@@ -1,0 +1,48 @@
+---
+import { getDictionary, type Locale } from "@/i18n/ui";
+import { getSkills } from "@/lib/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const skills = await getSkills();
+const groups = [
+  { title: t.about.daily, entries: skills.filter((skill) => skill.data.level === "daily"), muted: false },
+  { title: t.about.basics, entries: skills.filter((skill) => skill.data.level === "basics"), muted: true },
+];
+---
+
+<section aria-labelledby="stack-heading" class="col-media flex flex-col gap-8">
+  <h3 id="stack-heading" class="font-mono text-label text-muted">{t.about.stack}</h3>
+  {
+    groups.map(({ title, entries, muted }) => (
+      <div class="flex flex-col gap-4">
+        <p class="text-name">{title}</p>
+        <dl class="flex flex-col gap-3">
+          {entries.map(({ data }) => (
+            <div class="flex flex-col gap-2 sm:flex-row sm:gap-4">
+              {!muted && <dt class="shrink-0 pt-1 font-mono text-label text-muted sm:w-32">{data.label[locale]}</dt>}
+              <dd>
+                <ul class="flex flex-wrap gap-2">
+                  {data.items.map((item) => (
+                    <li
+                      class:list={[
+                        "rounded-full border px-3 py-1 text-sm",
+                        muted ? "border-dashed border-line text-muted" : "border-fg/30",
+                      ]}
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))
+  }
+</section>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  email: string;
+  hint: string;
+  copied: string;
+}
+
+const { email, hint, copied } = Astro.props;
+---
+
+<copy-email data-copied={copied} data-hint={hint} class="flex flex-col gap-5">
+  <button type="button" class="cursor-copy self-start text-left font-display text-mail">{email}</button>
+  <p aria-live="polite" class="min-h-5 font-mono text-label text-muted">{hint}</p>
+</copy-email>
+
+<script>
+  class CopyEmail extends HTMLElement {
+    #timer?: ReturnType<typeof setTimeout>;
+
+    connectedCallback() {
+      this.querySelector("button")?.addEventListener("click", (event) => this.copy(event));
+    }
+
+    async copy(event: Event) {
+      const button = event.currentTarget as HTMLButtonElement;
+      const status = this.querySelector("p");
+      if (!status) return;
+
+      await navigator.clipboard.writeText(button.textContent?.trim() ?? "");
+      status.textContent = this.dataset.copied ?? "";
+      clearTimeout(this.#timer);
+      this.#timer = setTimeout(() => {
+        status.textContent = this.dataset.hint ?? "";
+      }, 2200);
+    }
+  }
+
+  customElements.define("copy-email", CopyEmail);
+</script>

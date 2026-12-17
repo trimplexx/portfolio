@@ -1,0 +1,25 @@
+---
+import { getDictionary, type Locale, locales } from "@/i18n/ui";
+import { cvFiles, profile } from "@/lib/content";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<div class={className}>
+  <ExternalLink href={profile.linkedin} class="link self-start">LinkedIn</ExternalLink>
+  <ExternalLink href={profile.github} class="link self-start">GitHub</ExternalLink>
+  {
+    locales.map((cvLocale) => (
+      <ExternalLink href={cvFiles[cvLocale]} hreflang={cvLocale} type="application/pdf" class="link self-start">
+        {t.cv[cvLocale]}
+      </ExternalLink>
+    ))
+  }
+</div>

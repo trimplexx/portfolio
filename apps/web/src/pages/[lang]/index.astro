@@ -1,0 +1,41 @@
+---
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import About from "@/components/About.astro";
+import FeaturedProject from "@/components/FeaturedProject.astro";
+import Footer from "@/components/Footer.astro";
+import Hero from "@/components/Hero.astro";
+import Studies from "@/components/Studies.astro";
+import Work from "@/components/Work.astro";
+import { getDictionary, type Locale, locales } from "@/i18n/ui";
+import Layout from "@/layouts/Layout.astro";
+import { getProjects, profile } from "@/lib/content";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getDictionary(locale);
+const featured = (await getProjects(locale)).filter((project) => project.data.category === "featured");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: t.tagline.replace(/\.$/, ""),
+  url: getAbsoluteLocaleUrl(locale),
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: profile.location, addressCountry: "PL" },
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<Layout locale={locale} title={t.title} description={t.description} jsonLd={jsonLd}>
+  <Hero locale={locale} />
+  <main>
+    <About locale={locale} />
+    <Work locale={locale} />
+    {featured.map((project) => <FeaturedProject locale={locale} project={project} />)}
+    <Studies locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Layout>

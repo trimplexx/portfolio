@@ -1,0 +1,75 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, type Locale } from "@/i18n/ui";
+import { getProjects, hasPage, type Project } from "@/lib/content";
+import Tablature from "./Tablature.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const projects = await getProjects(locale);
+const theses = projects.filter((project) => project.data.category === "thesis");
+const studyProjects = projects.filter((project) => project.data.category === "study");
+const pageUrl = (project: Project) => getRelativeLocaleUrl(locale, `projects/${project.slug}`);
+---
+
+<section id="studies" aria-labelledby="studies-heading" class="theme-light section-y border-t border-line">
+  <div class="page">
+    <div class="mb-20 flex flex-col gap-5">
+      <h2 id="studies-heading" class="text-section">{t.studies.heading}</h2>
+      <p class="text-lead">{t.studies.summary}</p>
+    </div>
+
+    {
+      theses.map((thesis) => (
+        <article id={thesis.slug} class="flex flex-wrap items-center justify-between gap-x-16 gap-y-10 border-y border-t-fg border-b-line py-12">
+          <div class="col-text flex flex-col gap-4">
+            <span class="font-mono text-label text-muted">{t.studies.thesis}</span>
+            <h3 class="text-title">{thesis.data.name}</h3>
+            {thesis.data.summary.map((paragraph) => <p class="max-w-120">{paragraph}</p>)}
+            <p class="text-sm text-muted">{thesis.data.tech.join(" · ")}</p>
+            {hasPage(thesis) && (
+              <a href={pageUrl(thesis)} class="link self-start font-medium">
+                {t.projects.readMore}
+              </a>
+            )}
+          </div>
+          {thesis.data.tab && <Tablature label={t.studies.tab} systems={thesis.data.tab} />}
+        </article>
+      ))
+    }
+
+    <table class="mt-18 block w-full border-collapse md:table">
+      <caption class="sr-only">{t.studies.table.caption}</caption>
+      <thead class="sr-only md:not-sr-only md:table-header-group">
+        <tr class="text-left text-label text-muted">
+          <th scope="col" class="w-2/5 pr-6 pb-3.5 font-normal md:w-1/4">{t.studies.table.name}</th>
+          <th scope="col" class="pr-6 pb-3.5 font-normal">{t.studies.table.description}</th>
+          <th scope="col" class="hidden w-1/5 pb-3.5 text-right font-normal md:table-cell">{t.studies.table.tech}</th>
+        </tr>
+      </thead>
+      <tbody class="block md:table-row-group">
+        {
+          studyProjects.map((project) => (
+            <tr id={project.slug} class="flex flex-col gap-1 border-t border-line py-4 transition-colors hover:bg-hover md:table-row md:py-0">
+              <th scope="row" class="text-left font-display text-name md:py-4.5 md:pr-6">
+                {hasPage(project) ? (
+                  <a href={pageUrl(project)} class="link">
+                    {project.data.name}
+                  </a>
+                ) : (
+                  project.data.name
+                )}
+              </th>
+              <td class="md:py-4.5 md:pr-6">{project.data.summary.join(" ")}</td>
+              <td class="hidden py-4.5 text-right text-sm text-muted md:table-cell">{project.data.tech.slice(0, 4).join(", ")}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

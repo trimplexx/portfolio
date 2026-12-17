@@ -1,0 +1,54 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, type Locale } from "@/i18n/ui";
+import { hasPage, type Project } from "@/lib/content";
+import DeviceMockup from "./DeviceMockup.astro";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = getDictionary(locale);
+const { name, summary, tech, links, screenshots } = project.data;
+const site = links?.site;
+
+import Icon from "./Icon.astro";
+---
+
+<section
+  id={project.slug}
+  aria-labelledby={`${project.slug}-heading`}
+  class="theme-light section-y overflow-hidden"
+>
+  <div class="page flex flex-wrap items-center gap-x-24 gap-y-16">
+    <div class="flex col-text flex-col gap-5">
+      <h2 id={`${project.slug}-heading`} class="text-section">{name}</h2>
+      {summary.map((paragraph) => <p class="max-w-md text-lead">{paragraph}</p>)}
+      <p class="text-sm text-muted">{tech.join(" · ")}</p>
+      <div class="mt-2 flex gap-7 font-medium">
+        {
+          site && (
+            <ExternalLink href={site} class="link">
+              {new URL(site).hostname} <Icon name="external" />
+            </ExternalLink>
+          )
+        }
+        {
+          hasPage(project) && (
+            <a href={getRelativeLocaleUrl(locale, `projects/${project.slug}`)} class="link">
+              {t.projects.readMore}
+            </a>
+          )
+        }
+      </div>
+    </div>
+    {
+      site && screenshots && (
+        <DeviceMockup host={new URL(site).hostname} desktop={screenshots.desktop} mobile={screenshots.mobile} />
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import { getDictionary, type Locale } from "@/i18n/ui";
+import { profile, renderAbout } from "@/lib/content";
+import CopyEmail from "./CopyEmail.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+import Stack from "./Stack.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const { Content } = await renderAbout(locale);
+---
+
+<section id="about" aria-labelledby="about-heading" class="theme-light section-y">
+  <div class="page flex flex-col gap-12">
+    <h2 id="about-heading" class="text-section">{t.about.heading}</h2>
+    <div class="flex flex-wrap gap-x-24 gap-y-16">
+      <div class="col-text flex max-w-prose flex-col gap-6 text-lead"><Content /></div>
+      <Stack locale={locale} />
+    </div>
+  </div>
+  <div class="page mt-28">
+    <div class="flex flex-col gap-5 border-t border-line pt-12">
+      <CopyEmail email={profile.email} hint={t.about.copyHint} copied={t.about.copied} />
+      <ProfileLinks locale={locale} class="flex flex-wrap gap-8 text-lg font-medium" />
+    </div>
+  </div>
+</section>

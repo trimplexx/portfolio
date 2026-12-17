@@ -1,0 +1,36 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, type Locale } from "@/i18n/ui";
+import { profile } from "@/lib/content";
+import ExternalLink from "./ExternalLink.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+import Icon from "./Icon.astro";
+---
+
+<footer class="theme-dark">
+  <div class="page flex flex-wrap justify-between gap-12 pt-20 pb-10">
+    <div class="flex flex-col gap-2">
+      <a href={getRelativeLocaleUrl(locale)} class="font-display text-name">{profile.name}</a>
+      <p class="text-muted">{t.tagline}</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="font-mono text-label text-muted">{t.footer.contact}</h2>
+      <a href={`mailto:${profile.email}`} class="link self-start">{profile.email}</a>
+      <ProfileLinks locale={locale} class="flex flex-wrap gap-x-6 gap-y-3" />
+    </div>
+  </div>
+  <div class="page">
+    <div class="flex flex-wrap justify-between gap-4 border-t border-line py-7 text-sm text-muted">
+      <span>© 2026 {profile.name}</span>
+      <ExternalLink href={profile.repository} class="link inline-block py-1">{t.footer.source} <Icon name="external" /></ExternalLink>
+    </div>
+  </div>
+</footer>

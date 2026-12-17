@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import cat from "@content/about/cat.webp";
+import { getDictionary, type Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const jobs = (await getCollection("jobs")).toSorted((a, b) => a.data.from.localeCompare(b.data.from));
+const monthYear = (yearMonth: string) => yearMonth.split("-").reverse().join(".");
+
+import Icon from "./Icon.astro";
+---
+
+<section id="work" aria-labelledby="work-heading" class="theme-dark section-y relative">
+  <Image
+    src={cat}
+    alt={t.about.cat}
+    widths={[320, 480, 640, 960]}
+    sizes="(min-width: 48rem) 20rem, 11rem"
+    class="pointer-events-none absolute top-0 right-6 w-44 -translate-y-1/4 drop-shadow-xl select-none md:right-1/4 md:w-80"
+  />
+
+  <timeline-scroller>
+    <div class="page flex flex-wrap items-end justify-between gap-6 pb-16">
+      <h2 id="work-heading" class="text-section">{t.work.heading}</h2>
+      <div data-controls hidden class="flex gap-3">
+        <button type="button" data-step="-1" aria-label={t.work.previous} class="scroll-button"><Icon name="arrow-left" /></button>
+        <button type="button" data-step="1" aria-label={t.work.next} class="scroll-button"><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+    <section
+      tabindex="0"
+      aria-label={t.work.timeline}
+      data-track
+      class="scrollbar-none scroll-inset snap-x snap-mandatory overflow-x-auto"
+    >
+      <ol
+        class="page-inset relative flex w-max gap-14 before:absolute before:inset-x-0 before:top-3.5 before:h-0.5 before:bg-line"
+      >
+        {
+          jobs.map((job) => (
+            <li class="flex w-72 sm:w-100 snap-start flex-col gap-3.5">
+              <span class="relative self-start bg-surface pr-3 font-mono leading-7 font-bold whitespace-nowrap">
+                {monthYear(job.data.from)} – {job.data.to && monthYear(job.data.to)}
+              </span>
+              <span class="mt-9 text-sm text-muted">{job.data.company}</span>
+              <h3 class="text-title">{job.data.title[locale]}</h3>
+              <p class="text-fg-soft">{job.data.description[locale]}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </timeline-scroller>
+</section>
+
+<script>
+  class TimelineScroller extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>("[data-track]");
+      const controls = this.querySelector<HTMLElement>("[data-controls]");
+      if (!track || !controls) return;
+
+      const buttons = [...controls.querySelectorAll<HTMLButtonElement>("[data-step]")];
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 1;
+        for (const button of buttons) {
+          const step = Number(button.dataset.step);
+          button.disabled = step < 0 ? track.scrollLeft <= 0 : track.scrollLeft >= max;
+        }
+      };
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const item = track.querySelector("li");
+          const distance = (item?.getBoundingClientRect().width ?? track.clientWidth) + 56;
+          track.scrollBy({
+            left: Number(button.dataset.step) * distance,
+            behavior: reduceMotion.matches ? "auto" : "smooth",
+          });
+        });
+      }
+
+      track.addEventListener("scroll", update, { passive: true });
+      controls.hidden = track.scrollWidth <= track.clientWidth;
+      update();
+    }
+  }
+
+  customElements.define("timeline-scroller", TimelineScroller);
+</script>
