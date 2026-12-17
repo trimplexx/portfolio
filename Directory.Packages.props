@@ -1,5 +1,4 @@
 <Project>
-  <!-- Central Package Management: NuGet versions live here, not in .csproj files. -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>

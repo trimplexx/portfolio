@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# PostToolUse hook (Edit|Write): formats the edited file and reports what cannot be auto-fixed.
-# Silent on success, so it costs no context; on remaining lint errors it exits 2 and the
-# errors go back to Claude to fix right away. Skips quietly until the tools are installed.
 set -uo pipefail
 
 file=$(jq -r '.tool_input.file_path // empty')
