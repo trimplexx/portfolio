@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { getDictionary, toLocale } from "@/i18n/ui";
+
+type Props = HTMLAttributes<"a"> & { href: string };
+
+const { href, ...attributes } = Astro.props;
+const t = getDictionary(toLocale(Astro.currentLocale));
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" {...attributes}>
+  <slot /><span class="sr-only"> {t.newTab}</span>
+</a>

@@ -1,24 +1,56 @@
 ---
-import "../styles/global.css";
+import { Font } from "astro:assets";
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { type Locale, locales } from "@/i18n/ui";
+import { profile } from "@/lib/content";
+import "@/styles/global.css";
 
 interface Props {
+  locale: Locale;
   title: string;
   description: string;
+  type?: "website" | "article";
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { locale, title, description, type = "website", jsonLd } = Astro.props;
+const path = Astro.url.pathname.replace(new RegExp(`^/${locale}/?`), "");
+const canonical = getAbsoluteLocaleUrl(locale, path);
+const ogLocale = { pl: "pl_PL", en: "en_US" } satisfies Record<Locale, string>;
 ---
 
 <!doctype html>
-<html lang={Astro.currentLocale}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("pl", path)} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains" />
   </head>
-  <body class="bg-ink text-paper antialiased">
+  <body>
     <slot />
   </body>
 </html>
