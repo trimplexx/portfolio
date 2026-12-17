@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Footer from "@/components/Footer.astro";
+import Gallery from "@/components/Gallery.astro";
+import ProjectFacts from "@/components/ProjectFacts.astro";
+import { getDictionary, locales } from "@/i18n/ui";
+import Layout from "@/layouts/Layout.astro";
+import { getProjects, hasPage, profile } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    locales.map(async (lang) =>
+      (await getProjects(lang))
+        .filter(hasPage)
+        .map((project) => ({ params: { lang, slug: project.slug }, props: { locale: lang, project } })),
+    ),
+  );
+  return paths.flat();
+}
+
+const { locale, project } = Astro.props;
+const t = getDictionary(locale);
+const { Content } = await render(project);
+const { name, context, summary, gallery } = project.data;
+
+import Icon from "@/components/Icon.astro";
+---
+
+<Layout locale={locale} title={`${name} · ${profile.name}`} description={summary.join(" ")} type="article">
+  <main class="theme-light pt-12 pb-24 md:pt-16 md:pb-32">
+    <article class="page flex flex-col gap-12 md:gap-16">
+      <a href={`${getRelativeLocaleUrl(locale)}#${project.slug}`} class="link inline-flex items-center gap-2 self-start text-muted">
+        <Icon name="arrow-left" /> {t.projects.back}
+      </a>
+      <header class="flex max-w-4xl flex-col gap-5">
+        {context && <p class="font-mono text-label text-muted">{context}</p>}
+        <h1 class="text-section">{name}</h1>
+        {summary.map((paragraph) => <p class="max-w-prose text-lead">{paragraph}</p>)}
+      </header>
+      <div class="flex flex-col gap-12 lg:flex-row lg:gap-20">
+        <aside class="lg:sticky lg:top-8 lg:w-72 lg:shrink-0 lg:self-start">
+          <ProjectFacts locale={locale} project={project} />
+        </aside>
+        <div class="flex min-w-0 flex-1 flex-col gap-16">
+          <div class="prose"><Content /></div>
+          {gallery.length > 0 && <Gallery label={t.projects.screenshots} shots={gallery} />}
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer locale={locale} />
+</Layout>

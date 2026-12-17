@@ -1,0 +1,88 @@
+---
+import { getImage, Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { getDictionary, toLocale } from "@/i18n/ui";
+
+interface Props {
+  label: string;
+  shots: { src: ImageMetadata; alt: string }[];
+}
+
+const { label, shots } = Astro.props;
+const t = getDictionary(toLocale(Astro.currentLocale));
+const full = await Promise.all(
+  shots.map((shot) => getImage({ src: shot.src, width: Math.min(shot.src.width, 2000), format: "webp" })),
+);
+
+import Icon from "./Icon.astro";
+---
+
+<image-gallery>
+  <section aria-label={label} class="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+    {
+      shots.map((shot, index) => (
+        <figure class="flex flex-col gap-3">
+          <a
+            href={full[index]?.src}
+            data-caption={shot.alt}
+            aria-label={`${t.projects.enlarge}: ${shot.alt}`}
+            class="group block overflow-hidden rounded-xl border border-line bg-paper-raised"
+          >
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"
+              class="aspect-16/10 w-full object-cover object-top transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none"
+            />
+          </a>
+          <figcaption class="text-sm text-muted">{shot.alt}</figcaption>
+        </figure>
+      ))
+    }
+  </section>
+  <dialog
+    class="size-full max-h-none max-w-none bg-transparent p-4 backdrop:bg-ink/90 backdrop:backdrop-blur-sm md:p-12"
+  >
+    <figure class="flex size-full flex-col items-center justify-center gap-3">
+      <img alt="" class="min-h-0 max-w-full flex-1 rounded-xl object-contain" />
+      <figcaption class="text-center text-sm text-chalk"></figcaption>
+    </figure>
+    <button
+      type="button"
+      data-close
+      aria-label={t.projects.close}
+      class="scroll-button absolute top-4 right-4 border-chalk/40 bg-ink text-chalk md:top-6 md:right-6"
+    >
+      <Icon name="close" />
+    </button>
+  </dialog>
+</image-gallery>
+
+<script>
+  class ImageGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      const image = dialog?.querySelector("img");
+      const caption = dialog?.querySelector("figcaption");
+      if (!dialog || !image || !caption) return;
+
+      for (const link of this.querySelectorAll<HTMLAnchorElement>("a[data-caption]")) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          image.src = link.href;
+          image.alt = link.dataset.caption ?? "";
+          caption.textContent = link.dataset.caption ?? "";
+          dialog.showModal();
+        });
+      }
+
+      dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== image) dialog.close();
+      });
+    }
+  }
+
+  customElements.define("image-gallery", ImageGallery);
+</script>
