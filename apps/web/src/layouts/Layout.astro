@@ -11,9 +11,10 @@ interface Props {
   description: string;
   type?: "website" | "article";
   jsonLd?: Record<string, unknown>;
+  indexed?: boolean;
 }
 
-const { locale, title, description, type = "website", jsonLd } = Astro.props;
+const { locale, title, description, type = "website", jsonLd, indexed = true } = Astro.props;
 const path = Astro.url.pathname.replace(new RegExp(`^/${locale}/?`), "");
 const canonical = getAbsoluteLocaleUrl(locale, path);
 const ogLocale = { pl: "pl_PL", en: "en_US" } satisfies Record<Locale, string>;
@@ -33,9 +34,19 @@ const ogLocale = { pl: "pl_PL", en: "en_US" } satisfies Record<Locale, string>;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="canonical" href={canonical} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("pl", path)} />
+    {
+      indexed ? (
+        <>
+          <link rel="canonical" href={canonical} />
+          {locales.map((l) => (
+            <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("pl", path)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profile.name} />

@@ -7,9 +7,9 @@ later an optional .NET MCP server.
 ## Current state
 
 `apps/web` renders the static home page at `/pl/` and `/en/` (`/` redirects to `/pl/`) and a
-project page at `/[lang]/projects/[slug]/` for every project with body text. The hero plays a
-C# chord on canvas strings (`src/lib/strings/`: pure physics and audio with Vitest tests,
-wired in `GuitarStrings.astro`).
+project page at `/[lang]/projects/[slug]/` for every project with body text, plus a bilingual
+`404.html`. The hero plays a C# chord on canvas strings (`src/lib/strings/`: pure physics and
+audio with Vitest tests, wired in `GuitarStrings.astro`).
 Document and scaffold only what exists or what the current task asks for.
 
 ## Workflow
@@ -39,12 +39,14 @@ pnpm test               # Vitest (apps/web)
 pnpm check              # Biome: format + lint + organize imports, with fixes
 pnpm lint               # Biome lint only
 pnpm format             # Biome + CSharpier formatting
+docker compose up --build   # production image (Caddy, apps/web/Caddyfile) at 127.0.0.1:8080
 ```
 
 ## Conventions
 
-- Tool versions live in three places that must agree: `mise.toml`, `global.json` (.NET SDK)
-  and `packageManager` in `package.json` (pnpm).
+- Tool versions live in places that must agree: `mise.toml`, `global.json` (.NET SDK),
+  `packageManager` and `engines` in `package.json`, and the base images in `Dockerfile` (CI
+  checks Node and pnpm).
 - Formatting belongs to tools: Biome for JS/TS/JSON/CSS/Astro, CSharpier for C#. A hook
   formats every file you edit and reports lint errors that remain.
 - Code and config files carry no comments: names, types and small functions explain the
@@ -77,8 +79,9 @@ stated once, at most two sentences per element.
 
 pnpm workspace (`apps/*`, `packages/*`). Front end: Astro 7 (static), TypeScript strict,
 React 19 islands with React Compiler, Tailwind CSS 4, content collections (Zod + MDX), i18n
-PL/EN. Back end (v0.2): .NET 11 service with an MCP server. Production: Docker Compose on a
-VPS behind Cloudflare.
+PL/EN. Back end (v0.2): .NET 11 service with an MCP server. Production: a home server behind
+Cloudflare Tunnel runs the image from GHCR (`ghcr.io/trimplexx/portfolio-web`). CI
+(`.github/workflows/ci.yml`) builds and attests the image on every push to `main`.
 
 TypeScript is 6.x, because `@astrojs/check` supports TypeScript up to 6. Still open, so ask
 before assuming: GSAP vs Motion.

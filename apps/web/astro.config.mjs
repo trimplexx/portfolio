@@ -11,6 +11,18 @@ export default defineConfig({
     defaultLocale: "pl",
     routing: { prefixDefaultLocale: true },
   },
+  markdown: { syntaxHighlight: false },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+      ],
+    },
+  },
   integrations: [
     sitemap({
       i18n: { defaultLocale: "pl", locales },

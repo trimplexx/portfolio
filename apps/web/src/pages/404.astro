@@ -1,0 +1,28 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, locales } from "@/i18n/ui";
+import Layout from "@/layouts/Layout.astro";
+
+const pl = getDictionary("pl");
+---
+
+<Layout locale="pl" title={`404: ${pl.notFound.heading}`} description={pl.description} indexed={false}>
+  <main class="theme-dark grid min-h-svh place-items-center">
+    <div class="page flex flex-col gap-10">
+      {
+        locales.map((locale, index) => {
+          const t = getDictionary(locale);
+          const Heading = index === 0 ? "h1" : "h2";
+          return (
+            <section lang={locale} class="flex flex-col gap-3">
+              <Heading class="font-display text-section">{t.notFound.heading}</Heading>
+              <a href={getRelativeLocaleUrl(locale)} class="link self-start">
+                {t.notFound.home}
+              </a>
+            </section>
+          );
+        })
+      }
+    </div>
+  </main>
+</Layout>

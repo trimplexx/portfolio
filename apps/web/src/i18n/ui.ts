@@ -64,6 +64,7 @@ const pl = {
     },
   },
   footer: { contact: "Kontakt", source: "Kod źródłowy" },
+  notFound: { heading: "Nie ma takiej strony", home: "Strona główna" },
 };
 
 export type Dictionary = typeof pl;
@@ -126,6 +127,7 @@ const en: Dictionary = {
     },
   },
   footer: { contact: "Contact", source: "Source code" },
+  notFound: { heading: "This page does not exist", home: "Home page" },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { pl, en };

@@ -31,6 +31,18 @@ pnpm test       # unit tests
 pnpm check      # format and lint
 ```
 
+## Deployment
+
+The site ships as a container image: the static build served by Caddy on port 8080. Every push
+to `main` that passes CI publishes `ghcr.io/trimplexx/portfolio-web` with the tags `main` and
+`sha-<commit>`, an SBOM, build provenance and a signed attestation.
+
+```bash
+docker compose up --build    # build the image and serve it at http://127.0.0.1:8080
+```
+
+`/version.json` shows the commit the running image was built from.
+
 ## License
 
 Code: [MIT](LICENSE). Written content, photos and CV files: all rights reserved.
