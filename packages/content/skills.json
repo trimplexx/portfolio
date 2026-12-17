@@ -1,0 +1,98 @@
+[
+  {
+    "id": "backend",
+    "order": 1,
+    "level": "daily",
+    "label": {
+      "pl": "Backend",
+      "en": "Back end"
+    },
+    "items": [
+      "C#",
+      "ASP.NET Core (.NET 8–10)",
+      "Entity Framework",
+      "CQRS / MediatR",
+      "SignalR",
+      "REST",
+      "XML / XSD"
+    ]
+  },
+  {
+    "id": "frontend",
+    "order": 2,
+    "level": "daily",
+    "label": {
+      "pl": "Frontend",
+      "en": "Front end"
+    },
+    "items": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+  },
+  {
+    "id": "databases",
+    "order": 3,
+    "level": "daily",
+    "label": {
+      "pl": "Bazy danych",
+      "en": "Databases"
+    },
+    "items": ["SQL", "MS SQL Server", "MySQL"]
+  },
+  {
+    "id": "tools",
+    "order": 4,
+    "level": "daily",
+    "label": {
+      "pl": "Narzędzia",
+      "en": "Tools"
+    },
+    "items": ["Git", "Azure DevOps", "Azure Pipelines", "GitHub Actions"]
+  },
+  {
+    "id": "quality",
+    "order": 5,
+    "level": "daily",
+    "label": {
+      "pl": "Jakość kodu",
+      "en": "Code quality"
+    },
+    "items": ["Clean Code", "code review", "SOLID", "EditorConfig", "ESLint", "Prettier"]
+  },
+  {
+    "id": "ai",
+    "order": 6,
+    "level": "daily",
+    "label": {
+      "pl": "AI",
+      "en": "AI"
+    },
+    "items": ["Claude", "ChatGPT / Codex", "GitHub Copilot"]
+  },
+  {
+    "id": "basics",
+    "order": 7,
+    "level": "basics",
+    "label": {
+      "pl": "Podstawy",
+      "en": "Familiar with"
+    },
+    "items": [
+      "Angular",
+      "Kendo UI",
+      "MobX",
+      "Ant Design",
+      "Hangfire",
+      "MassTransit",
+      "RabbitMQ",
+      "xUnit",
+      "NUnit",
+      "Moq",
+      "Docker",
+      "Nginx",
+      "Linux",
+      "PowerShell",
+      "Python",
+      "Azure",
+      "Jira"
+    ]
+  }
+]

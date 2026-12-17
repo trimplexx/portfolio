@@ -1,0 +1,54 @@
+[
+  {
+    "id": "wasko",
+    "company": "Wasko",
+    "title": { "pl": "Wasko", "en": "Wasko" },
+    "from": "2023-07",
+    "to": "2024-01",
+    "description": {
+      "pl": "Staż, potem młodszy programista .NET. przy systemie zdalnego zarządzania maszynami z systemem operacyjnym Linux",
+      "en": "Internship, then junior .NET developer working on a remote management system for machines running the Linux operating system"
+    }
+  },
+  {
+    "id": "pentatax",
+    "company": "Pentacomp",
+    "title": { "pl": "PentaTAX", "en": "PentaTAX" },
+    "from": "2025-08",
+    "description": {
+      "pl": "Rozwijam moduły platformy podatkowo-akcyzowej",
+      "en": "I develop modules of a tax and excise platform"
+    }
+  },
+  {
+    "id": "taxcube",
+    "company": "Pentacomp",
+    "title": { "pl": "taxCube", "en": "taxCube" },
+    "from": "2025-10",
+    "description": {
+      "pl": "Pracuję przy systemie podatkowym dla klienta z sektora finansowego.",
+      "en": "I work on a tax system for a client in the financial sector."
+    }
+  },
+  {
+    "id": "pentaksef",
+    "company": "Pentacomp",
+    "title": { "pl": "PentaKSeF", "en": "PentaKSeF" },
+    "from": "2026-01",
+    "to": "2026-02",
+    "description": {
+      "pl": "Pracowałem przy integracji z Krajowym Systemem e-Faktur.",
+      "en": "I worked on the integration with KSeF, the Polish national e-invoicing system."
+    }
+  },
+  {
+    "id": "sog",
+    "company": "Pentacomp",
+    "title": { "pl": "System Obsługi Głosowań w Sejmie", "en": "Sejm Voting System" },
+    "from": "2026-06",
+    "description": {
+      "pl": "Pracuję przy systemie, który obsługuje głosowania w Sejmie.",
+      "en": "I work on the system that handles votes in the Sejm, the lower house of the Polish parliament."
+    }
+  }
+]
