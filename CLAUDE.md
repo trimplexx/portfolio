@@ -6,9 +6,11 @@ later an optional .NET MCP server.
 
 ## Current state
 
-`apps/web` is a minimal Astro site (PL at `/`, EN at `/en/`) with Tailwind. React, content
-collections and the sections come next. Document and scaffold only what exists or what the
-current task asks for.
+`apps/web` renders the static home page at `/pl/` and `/en/` (`/` redirects to `/pl/`) and a
+project page at `/[lang]/projects/[slug]/` for every project with body text. The hero plays a
+C# chord on canvas strings (`src/lib/strings/`: pure physics and audio with Vitest tests,
+wired in `GuitarStrings.astro`).
+Document and scaffold only what exists or what the current task asks for.
 
 ## Workflow
 
@@ -33,6 +35,7 @@ pnpm install            # dependencies and Lefthook git hooks ("prepare")
 dotnet tool restore     # CSharpier
 pnpm dev                # Astro dev server (apps/web)
 pnpm build              # astro check (types) + static build
+pnpm test               # Vitest (apps/web)
 pnpm check              # Biome: format + lint + organize imports, with fixes
 pnpm lint               # Biome lint only
 pnpm format             # Biome + CSharpier formatting
@@ -44,6 +47,8 @@ pnpm format             # Biome + CSharpier formatting
   and `packageManager` in `package.json` (pnpm).
 - Formatting belongs to tools: Biome for JS/TS/JSON/CSS/Astro, CSharpier for C#. A hook
   formats every file you edit and reports lint errors that remain.
+- Code and config files carry no comments: names, types and small functions explain the
+  intent. A justified lint exception goes to the tool's config (`overrides` in `biome.json`).
 - A rule that a linter, analyzer or hook can check is configured there rather than written
   down here.
 - C#: style and naming come from `.editorconfig`; `Directory.Build.props` turns warnings into
@@ -54,6 +59,16 @@ pnpm format             # Biome + CSharpier formatting
   matching files.
 
 ## Site content
+
+- `packages/content/`: everything about the maintainer: `about/{pl,en}.md`, `jobs.json`,
+  `profile.json` (name, e-mail, profiles) and one folder per project.
+- A project is `projects/<slug>/{pl,en}.md` plus `screenshots/*.webp`. The frontmatter
+  (schema in `content.config.ts`) feeds the home page and the facts on the project page; the
+  body follows the same outline in every project: `## Co robi` / `## What it does`, then
+  `## Jak jest zbudowany` / `## How it is built`.
+- `apps/web/src/content.config.ts`: collection schemas; `src/lib/content.ts`: typed access to
+  the content.
+- `apps/web/src/i18n/ui.ts`: short UI labels only (navigation, headings, buttons, ARIA).
 
 All content comes from the maintainer; ask when something is missing. Modest tone, each fact
 stated once, at most two sentences per element.

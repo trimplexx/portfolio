@@ -35,8 +35,13 @@ paths:
 
 ## Styling (Tailwind 4)
 
-- Design tokens (colors, fonts, spacing) are defined once with `@theme` in the global CSS and
-  used by name everywhere.
+- `src/styles/global.css` is the single source of styling: palette, type scale, layout
+  utilities (`page`, `section-y`, `col-text`, `col-media`, `link`) and the section themes.
+- A section sets `theme-dark` or `theme-light`; components inside use semantic colors
+  (`bg-surface`, `text-fg`, `text-fg-soft`, `text-muted`, `border-line`, `bg-hover`) and the
+  named text sizes (`text-hero`, `text-section`, `text-title`, `text-lead`, `text-label`).
+- A value that repeats becomes a token or utility in `global.css`; arbitrary values stay for
+  one-off geometry such as a device mockup.
 - Mobile first. Logical properties, `clamp()` for fluid type, container queries for
   components that live in different widths.
 
