@@ -1,0 +1,56 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, type Locale, sections } from "@/i18n/ui";
+import { profile } from "@/lib/content";
+import GuitarStrings from "./GuitarStrings.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const otherLocale = locale === "pl" ? "en" : "pl";
+---
+
+<header class="theme-dark">
+  <guitar-strings
+    class="relative flex min-h-dvh flex-col overflow-hidden"
+  >
+    <GuitarStrings label={t.strings.label} hint={t.strings.hint} />
+    <div
+      class="page relative flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-6"
+    >
+      <a href={getRelativeLocaleUrl(locale)} class="text-muted">lkrawczyk.pl</a>
+      <div class="flex items-center gap-5 md:order-last">
+        <a
+          href={getRelativeLocaleUrl(otherLocale)}
+          hreflang={otherLocale}
+          lang={otherLocale}
+          aria-label={t.otherLocale.name}
+          class="link inline-block min-w-6 py-1 text-center font-mono">{t.otherLocale.short}</a
+        >
+        <button
+          type="button"
+          data-sound
+          data-on={t.strings.soundOn}
+          data-off={t.strings.soundOff}
+          aria-pressed="false"
+          class="h-10 rounded-full border border-line px-3.5 font-mono text-label transition-colors hover:border-accent md:h-11"
+        >
+          {t.strings.soundOff}
+        </button>
+      </div>
+      <nav aria-label={t.nav.label} class="flex w-full flex-wrap gap-6 md:ml-auto md:w-auto md:gap-7">
+        {sections.map((id) => <a href={`#${id}`} class="link">{t.nav[id]}</a>)}
+      </nav>
+    </div>
+    <div data-strings-area aria-hidden="true" class="relative min-h-80 flex-1 touch-none md:cursor-none"></div>
+    <div class="page pointer-events-none relative w-full pb-16">
+      <h1 data-strings-name class="text-hero">
+        {profile.name.split(" ").map((part) => <span class="block">{part}</span>)}
+      </h1>
+      <p class="mt-6 text-lead">{t.tagline}</p>
+    </div>
+  </guitar-strings>
+</header>
